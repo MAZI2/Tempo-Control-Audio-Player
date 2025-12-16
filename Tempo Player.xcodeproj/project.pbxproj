@@ -6,8 +6,21 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		CA4E760C2EF0DD310046CD51 /* libportaudio.a in Frameworks */ = {isa = PBXBuildFile; fileRef = CA4E760B2EF0DD310046CD51 /* libportaudio.a */; };
+		CA4E760E2EF0DDB60046CD51 /* libSoundTouch.a in Frameworks */ = {isa = PBXBuildFile; fileRef = CA4E760D2EF0DDB60046CD51 /* libSoundTouch.a */; };
+		CA4E76102EF0DE500046CD51 /* libsndfile.a in Frameworks */ = {isa = PBXBuildFile; fileRef = CA4E760F2EF0DE500046CD51 /* libsndfile.a */; };
+		CA4E76122EF0E1310046CD51 /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CA4E76112EF0E1310046CD51 /* AVFoundation.framework */; };
+		CA4E76162EF0E75B0046CD51 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA4E76152EF0E7530046CD51 /* AppDelegate.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		CA4E75EE2EF0D5300046CD51 /* Tempo Player.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Tempo Player.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA4E760B2EF0DD310046CD51 /* libportaudio.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libportaudio.a; path = ../../../../../opt/homebrew/Cellar/portaudio/19.7.0/lib/libportaudio.a; sourceTree = "<group>"; };
+		CA4E760D2EF0DDB60046CD51 /* libSoundTouch.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libSoundTouch.a; path = ../../../../../usr/local/lib/libSoundTouch.a; sourceTree = "<group>"; };
+		CA4E760F2EF0DE500046CD51 /* libsndfile.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; name = libsndfile.a; path = ../../../../../opt/homebrew/Cellar/libsndfile/1.2.2_1/lib/libsndfile.a; sourceTree = "<group>"; };
+		CA4E76112EF0E1310046CD51 /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.2.sdk/System/Library/Frameworks/AVFoundation.framework; sourceTree = DEVELOPER_DIR; };
+		CA4E76152EF0E7530046CD51 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -23,6 +36,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CA4E76122EF0E1310046CD51 /* AVFoundation.framework in Frameworks */,
+				CA4E76102EF0DE500046CD51 /* libsndfile.a in Frameworks */,
+				CA4E760E2EF0DDB60046CD51 /* libSoundTouch.a in Frameworks */,
+				CA4E760C2EF0DD310046CD51 /* libportaudio.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -32,7 +49,9 @@
 		CA4E75E52EF0D5300046CD51 = {
 			isa = PBXGroup;
 			children = (
+				CA4E76152EF0E7530046CD51 /* AppDelegate.swift */,
 				CA4E75F02EF0D5300046CD51 /* Tempo Player */,
+				CA4E760A2EF0DD300046CD51 /* Frameworks */,
 				CA4E75EF2EF0D5300046CD51 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +62,17 @@
 				CA4E75EE2EF0D5300046CD51 /* Tempo Player.app */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		CA4E760A2EF0DD300046CD51 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				CA4E76112EF0E1310046CD51 /* AVFoundation.framework */,
+				CA4E760F2EF0DE500046CD51 /* libsndfile.a */,
+				CA4E760D2EF0DDB60046CD51 /* libSoundTouch.a */,
+				CA4E760B2EF0DD310046CD51 /* libportaudio.a */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -82,6 +112,7 @@
 				TargetAttributes = {
 					CA4E75ED2EF0D5300046CD51 = {
 						CreatedOnToolsVersion = 26.2;
+						LastSwiftMigration = 2620;
 					};
 				};
 			};
@@ -119,6 +150,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				CA4E76162EF0E75B0046CD51 /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -244,12 +276,18 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					/usr/local/include,
+					/opt/homebrew/include,
+				);
+				INFOPLIST_FILE = "Tempo-Player-Info.plist";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -261,8 +299,14 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = "";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					/opt/homebrew/lib,
+					/opt/homebrew/Cellar/portaudio/19.7.0/lib,
+					/usr/local/lib,
+					/opt/homebrew/Cellar/libsndfile/1.2.2_1/lib,
+				);
 				MACOSX_DEPLOYMENT_TARGET = 26.1;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "Matjez.Tempo-Player";
@@ -274,6 +318,8 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Tempo Player/Tempo Player-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
@@ -286,12 +332,18 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
+				HEADER_SEARCH_PATHS = (
+					/usr/local/include,
+					/opt/homebrew/include,
+				);
+				INFOPLIST_FILE = "Tempo-Player-Info.plist";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -303,8 +355,14 @@
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
-				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = "";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				LIBRARY_SEARCH_PATHS = (
+					/opt/homebrew/lib,
+					/opt/homebrew/Cellar/portaudio/19.7.0/lib,
+					/usr/local/lib,
+					/opt/homebrew/Cellar/libsndfile/1.2.2_1/lib,
+				);
 				MACOSX_DEPLOYMENT_TARGET = 26.1;
 				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = "Matjez.Tempo-Player";
@@ -316,6 +374,7 @@
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Tempo Player/Tempo Player-Bridging-Header.h";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2,7";
